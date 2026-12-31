@@ -23,9 +23,16 @@ function load(tab) {
 }
 
 for (const t of tabs) {
-  t.addEventListener('click', () => choose(t));
+  t.addEventListener('click', () => {
+    choose(t);
+    history.replaceState(null, '', '#' + t.getAttribute('aria-controls').replace(/^screen-/, ''));
+  });
   t.addEventListener('pointerenter', () => load(t));
 }
+
+// A link can open on one screen: /#pin, /#player.
+const linked = tabs.find((t) => t.getAttribute('aria-controls').replace(/^screen-/, '') === location.hash.slice(1));
+if (linked) choose(linked);
 
 // ---------- Without and with ----------
 function show(which) {

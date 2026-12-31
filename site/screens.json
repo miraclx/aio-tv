@@ -43,13 +43,13 @@
   },
   "rail": {
     "name": "Side menu",
-    "line": "Seven places, each with its name, and You at the top.",
+    "line": "Seven places in the middle of the screen, so Left from a page lands on one you use.",
     "without": "The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.",
     "with": "The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings."
   },
   "pin": {
     "name": "PIN",
-    "line": "A PIN shows as big rings that fill as you type, easy to count from the sofa.",
+    "line": "Four rings that fill as you type, and a longer PIN simply adds dots.",
     "without": "A PIN screen without AIO TV: a small text box with tiny dots.",
     "with": "A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit."
   }
