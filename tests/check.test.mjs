@@ -66,7 +66,9 @@ test('every rule in tv.css starts with the TV root', () => {
   assert.ok(all.length > 100, `${all.length} rules`);
   // Each selector in a list, split on the commas outside brackets and quotes.
   const parts = selector => {const out = ['']; let depth = 0, quote = ''; for (const char of selector) {if (quote) {if (char === quote) quote = '';} else if (char === '"' || char === "'") quote = char; else if ('(['.includes(char)) depth++; else if (')]'.includes(char)) depth--; else if (char === ',' && !depth) {out.push(''); continue;} out[out.length - 1] += char;} return out.map(part => part.trim());};
-  const strays = all.flatMap(rule => parts(rule.selector).filter(part => !part.startsWith('html[data-tv]')).map(part => `line ${rule.line}: ${part}`));
+  // An animation's steps (0%, 100%, from, to) sit inside its @keyframes and select nothing on the page.
+  const step = /^(from|to|\d+(\.\d+)?%)$/;
+  const strays = all.flatMap(rule => parts(rule.selector).filter(part => !part.startsWith('html[data-tv]') && !step.test(part)).map(part => `line ${rule.line}: ${part}`));
   assert.deepEqual(strays, []);
   assert.equal(all[0].note, '');
 });

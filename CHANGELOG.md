@@ -1,5 +1,34 @@
 # What’s new
 
+## 1.0.2 (2026-12-31)
+
+What changed on screen, checked against AIOStreams 2.39.4.
+
+### Getting in
+
+- A PIN’s digits are dots exactly the size of the rings, on the same line on every device, and an Android TV no longer shows
+  each number for a moment as you type it.
+- Continue on the PIN step is a pill as tall as Back and centred, where it stretched across the page.
+- The app’s logo is gone from every screen before you’re signed in, so it no longer pops in and out between steps.
+- Change server is gone from under the faces on Who’s watching in AIOStreams’ own apps. It’s still on the sign-in form, on the
+  screen for a server that can’t be reached, and in Settings once you’re in.
+- The face you press keeps its white ring while it signs in, and the ring breathes slowly, where it turned into a pulsing
+  purple ring. A TV set to reduce motion keeps it steady.
+
+### The side menu
+
+- On a TV, the menu keeps its margin inside the screen’s edge, and pages now end the same margin in on the right. With a mouse
+  or trackpad, as on a computer, the menu sits at the edge where the app puts it, with no empty strip beside it.
+- The thin lines between You, the places and Settings sit centred under the icons when the menu is folded, and as wide as the
+  pills when it’s open.
+
+### Home
+
+- While you’re in the rows, the banner tells you what you’re on: the title’s logo, its details line (year, rating, genres) and
+  two lines of its story, where its buttons were. Up still takes you to Play and the whole story.
+
+Address: `https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.2/tv.css`
+
 ## 1.0.1 (2026-12-31)
 
 Fixes from an independent check of 1.0.0, each one walked again with the remote alone and checked against AIOStreams 2.39.4.

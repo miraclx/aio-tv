@@ -127,9 +127,12 @@ Why: frosted glass is redrawn on every frame something moves under it, the costl
 
 - The big picture at the top follows the poster you’re on, so its words always describe what you’re looking at (an app setting:
   [The app settings that finish it](#the-app-settings-that-finish-it)).
-- While you’re in the rows, the banner shows its art, a smaller logo and its buttons. Up brings the page back to the top, words
-  and all. Why: Home opens on the first row and the app scrolls the banner up, which cut its logo off and left an overview
-  floating with no title.
+- While you’re in the rows, the banner tells you what the title is, as Netflix and Google TV do: its logo, its details line
+  (year, rating, genres) and two lines of its story, in the shaded part and off the faces, as on a title page. Its buttons,
+  where the banner has them, step out of sight where the story goes, and Up still lands on Play, bringing the page back to the
+  top with the whole story. The words keep the same room whatever the title, so the logo stays put from one title to the next
+  and the rows below never move. Why: the app scrolls the banner up when Home opens on the first row. The words used to be hidden there because they had been
+  cut off, which fixed the layout but left you guessing what the title was.
 - The dots under the banner are gone: a remote can’t use them.
 - A row’s name loses the small “Movies” or “Shows” after it. Why: on a TV it mostly said the name twice (“Recommended Movies
   Movies”), and a row that mixes films and shows never had one.
@@ -199,15 +202,28 @@ quiet grey box, so it reads as a field from across the room.
 
 - You, Home, Discover, Search, Favorites, Calendar and Settings. Activity, Playlists and Watch together are gone on TVs.
   Why: Google’s guide for TV apps says five or six places. They’re still in the app everywhere else.
-- No logo at the top: it was a picture, never a stop, and You sits there now. The logo stays on the sign-in and profile screens,
-  where it’s the one sign of whose app this is.
+- No logo at the top: it was a picture, never a stop, and You sits there now. The logo is gone from the screens before signing
+  in too (Who’s watching, its PIN, sign-in, Quick Connect, a server that can’t be reached and the server list), so it never pops
+  in and out between steps and each screen’s own heading leads.
 - Folded, each place is a clean circle; open, a pill with its name. The page you’re on is grey.
-- The menu’s icons and names sit inside the twentieth kept clear at the edge, and stay put as it opens. The page moves along
-  with it, so the gap to the first poster stays. The same holds for the floating menu, and for panels that slide in from the
-  side, such as the player’s list of streams.
+- On a TV driven by a remote’s arrows, the menu’s icons sit inside the twentieth kept clear at the edge, folded or open, and
+  stay put as it opens. The page moves along with it, so the gap to the first poster stays, and pages end a twentieth in on the
+  right as well, so a grid sits evenly between the menu and the right edge. The same holds for the floating menu. Why: a TV fed
+  by an HDMI box (Shield, Chromecast, Fire Stick) crops that much unless its picture size is set to “Just Scan” or “Fit”.
+- With a mouse or trackpad (a computer window, which never crops) the menu and the page sit where the app puts them, so there’s
+  no empty strip at the window’s edge.
+- Folded or open, wherever it sits, the thin lines between You, the places and Settings follow the entries: folded, as wide as a
+  circle and centred under it; open, as wide as the pills.
+- Panels that slide in from the side, such as the player’s list of streams, stop inside the edge on every device.
 - The places sit in the middle of the screen, with You at the top and Settings at the bottom. Why: Left from the middle of a
   page lands on a place you go to, such as Calendar, rather than on Settings, and the column balances. Nuvio’s side menu does
   the same.
+
+The trade-off: the look tells the two apart by whether the device reports a pointer that can hover. A TV browser driven by a
+pointer remote (LG’s Magic Remote) reports one, so it gets the app’s own placement and loses the margin. That’s acceptable: a
+modern TV shows an app whole unless its picture size crops, and the app’s own placement still keeps its icons 28 px in. (What
+Chromium reports comes from the device’s input: an Android TV with only a remote reports no hover and no pointer, a phone
+reports no hover, a computer reports both. Not yet checked on a real Android TV, Tizen or webOS set.)
 
 ### Settings, signing in and the rest
 
@@ -215,11 +231,18 @@ quiet grey box, so it reads as a field from across the room.
   near-black, which couldn’t be read from a sofa.
 - Signing in: a bigger heading and help, and a Quick Connect code big enough to read while you type it on your phone.
 - Who’s watching: round faces with a round white ring, the name you’re on in white, and a padlock on a face with a PIN that sits
-  above the ring.
+  above the ring. Change server is gone from under the faces in AIOStreams’ own apps: a TV set up for your server never needs it
+  there. It stays on the sign-in form, on the screen for a server that can’t be reached (the way out when it’s down), and in
+  Settings > Account once signed in.
+- The face you press keeps its white ring while it signs in, and the ring breathes slowly (brightness only, nothing grows); the
+  others dim. Why: the app swapped the white for a pulsing purple ring, which read as something else happening. A TV set to
+  reduce motion keeps the ring steady.
 - A PIN starts as four rings, and each digit you type fills the next one. A longer PIN keeps adding dots, up to 12, so the
   rings say how a PIN works without saying how long yours is. The rings are white while you’re on them and grey once you move
-  to Continue, with no line under them: the PIN itself shows where you are. The AIOStreams logo leaves the PIN screen, where the
-  face and name already say whose profile it is.
+  to Continue, with no line under them: the PIN itself shows where you are. Every dot is drawn by the look’s own tiny font
+  (364 bytes, inside the sheet), the same size as a ring and on its centre line on every device. Why: each device drew its own
+  dot, bigger and lower than the ring on a Mac, and Android shows each digit for a moment as you type; with the font, that digit
+  is a dot too.
 - The calendar’s days, titles and times are a size up, and two titles still fit a day.
 - Messages stay inside the TV’s edge.
 
@@ -294,13 +317,15 @@ The look aims at names the app gives its parts: a button’s name, a menu’s, a
 rule aimed at it stops working on every TV, and nothing on screen says so.
 
 So once a day this repository on GitHub fetches the newest AIOStreams release and looks for every one of those names in it. On
-release 2.39.4 it found all 215, used by 215 rules. When one goes missing, it opens one issue naming each lost part and what TV
+release 2.39.4 it found all 222, used by 233 rules. When one goes missing, it opens one issue naming each lost part and what TV
 viewers lose with it. Until it’s fixed, any part that still fits keeps working. How the check works:
 [How it’s kept working](README.md#how-its-kept-working).
 
 The look is one file, [`tv.css`](tv.css), with each rule’s why written above it. Nearly every rule works on any TV that runs the
-app (Chromium 92 or later). Two use newer features, and an older TV simply keeps the app’s own look there: the PIN screen’s
-rings need Chromium 123 (older TVs show plain dots), and dropping the logo from the PIN step needs Chromium 105.
+app (Chromium 92 or later). A few use newer features, and an older TV simply keeps the app’s own look there: the PIN screen’s
+rings need Chromium 123 (older TVs show the dots alone), and two small touches need Chromium 105 (an empty link row under Who’s
+watching closing up, and the name of a face signing in staying white). The look loads nothing from outside: its one font is
+inside the sheet.
 
 Not yet tried: a real TV’s own keyboard on Search, whose size the design assumed (half the screen). The look was walked on the
 stand-in server and seen on a computer with TV layout on.
