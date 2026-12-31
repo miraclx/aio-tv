@@ -64,8 +64,8 @@ GitHub stops a daily job in a repository that has had no commits for 60 days; Ru
 
 [aio-tv.miraclx.workers.dev](https://aio-tv.miraclx.workers.dev/) shows each screen without and with the look, and serves
 the current sheet at `/tv.css` for previews. It’s a Cloudflare Worker with the page in `public/`. To retake its pictures,
-put the pairs (`<n>-<screen>-without.png` and `<n>-<screen>-with.png`) in a folder, give each screen its line in
-`site/screens.json`, and run `npm run site -- <folder>` on a Mac. `npx wrangler deploy` publishes it.
+put the pairs (`<n>-<screen>-without.png` and `<n>-<screen>-with.png`) in a folder, give each screen its group, name and line in
+`site/screens.json` (its order there is the page’s), and run `npm run site -- <folder>` on a Mac. `npx wrangler deploy` publishes it.
 
 ## License
 

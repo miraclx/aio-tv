@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://aio-tv.miraclx.workers.dev/shots/1-home-with.jpg">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
-  <noscript><style>.screen[hidden] { display: block; } .tabs, .compare { display: none; } .screen + .screen { margin-top: 40px; }</style></noscript>
+  <noscript><style>.stage { display: block; } .screen[hidden] { display: block; } .tabs, .compare { display: none; } .line { margin-bottom: 40px; }</style></noscript>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -32,87 +32,91 @@
 
     <section class="stage wrap" id="look" data-show="with" aria-label="Each screen, without and with AIO TV">
       <!-- screens:start -->
-      <div class="tabs" role="tablist" aria-label="Screens">
-        <button type="button" role="tab" id="tab-home" aria-controls="screen-home" aria-selected="true" tabindex="0">Home</button>
-        <button type="button" role="tab" id="tab-title" aria-controls="screen-title" aria-selected="false" tabindex="-1">A title</button>
-        <button type="button" role="tab" id="tab-episodes" aria-controls="screen-episodes" aria-selected="false" tabindex="-1">Episodes</button>
-        <button type="button" role="tab" id="tab-versions" aria-controls="screen-versions" aria-selected="false" tabindex="-1">Versions</button>
-        <button type="button" role="tab" id="tab-player" aria-controls="screen-player" aria-selected="false" tabindex="-1">Player</button>
-        <button type="button" role="tab" id="tab-subtitles" aria-controls="screen-subtitles" aria-selected="false" tabindex="-1">Subtitles</button>
-        <button type="button" role="tab" id="tab-search" aria-controls="screen-search" aria-selected="false" tabindex="-1">Search</button>
-        <button type="button" role="tab" id="tab-recent" aria-controls="screen-recent" aria-selected="false" tabindex="-1">Recent searches</button>
-        <button type="button" role="tab" id="tab-rail" aria-controls="screen-rail" aria-selected="false" tabindex="-1">Side menu</button>
-        <button type="button" role="tab" id="tab-pin" aria-controls="screen-pin" aria-selected="false" tabindex="-1">PIN</button>
+      <div class="tabs" role="tablist" aria-label="Screens" aria-orientation="vertical">
+        <span class="group" id="group-getting-in" aria-hidden="true">Getting in</span>
+        <button type="button" role="tab" id="tab-pin" aria-controls="screen-pin" aria-describedby="group-getting-in" aria-selected="true" tabindex="0">PIN</button>
+        <span class="group" id="group-finding-something" aria-hidden="true">Finding something</span>
+        <button type="button" role="tab" id="tab-home" aria-controls="screen-home" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Home</button>
+        <button type="button" role="tab" id="tab-search" aria-controls="screen-search" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Search</button>
+        <button type="button" role="tab" id="tab-recent" aria-controls="screen-recent" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Recent searches</button>
+        <button type="button" role="tab" id="tab-rail" aria-controls="screen-rail" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Side menu</button>
+        <span class="group" id="group-choosing" aria-hidden="true">Choosing</span>
+        <button type="button" role="tab" id="tab-title" aria-controls="screen-title" aria-describedby="group-choosing" aria-selected="false" tabindex="-1">A title</button>
+        <button type="button" role="tab" id="tab-episodes" aria-controls="screen-episodes" aria-describedby="group-choosing" aria-selected="false" tabindex="-1">Episodes</button>
+        <button type="button" role="tab" id="tab-versions" aria-controls="screen-versions" aria-describedby="group-choosing" aria-selected="false" tabindex="-1">Versions</button>
+        <span class="group" id="group-watching" aria-hidden="true">Watching</span>
+        <button type="button" role="tab" id="tab-player" aria-controls="screen-player" aria-describedby="group-watching" aria-selected="false" tabindex="-1">Player</button>
+        <button type="button" role="tab" id="tab-subtitles" aria-controls="screen-subtitles" aria-describedby="group-watching" aria-selected="false" tabindex="-1">Subtitles</button>
       </div>
-      <div class="screen" role="tabpanel" id="screen-home" aria-labelledby="tab-home">
+      <div class="screen" role="tabpanel" id="screen-pin" aria-labelledby="tab-pin">
+        <div class="frame" style="aspect-ratio: 1600 / 900">
+          <img class="shot shot-without" src="/shots/9-pin-without.jpg" srcset="/shots/9-pin-without-960.jpg 960w, /shots/9-pin-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="A PIN screen without AIO TV: a small text box with tiny dots.">
+          <img class="shot shot-with" src="/shots/9-pin-with.jpg" srcset="/shots/9-pin-with-960.jpg 960w, /shots/9-pin-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" fetchpriority="high" decoding="async" draggable="false" alt="A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit.">
+        </div>
+        <p class="line">Four rings that fill as you type, and a longer PIN simply adds dots.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-home" aria-labelledby="tab-home" hidden>
         <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/1-home-without.jpg" srcset="/shots/1-home-without-960.jpg 960w, /shots/1-home-without.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="Home without AIO TV: the focused card has a thin purple edge, the Play button is white though nothing is on it, and the side menu has ten places.">
-          <img class="shot shot-with" src="/shots/1-home-with.jpg" srcset="/shots/1-home-with-960.jpg 960w, /shots/1-home-with.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" fetchpriority="high" decoding="async" draggable="false" alt="Home with AIO TV: the focused card has a white frame, Play and More info are quiet grey, and the side menu has five icons.">
+          <img class="shot shot-without" src="/shots/1-home-without.jpg" srcset="/shots/1-home-without-960.jpg 960w, /shots/1-home-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="Home without AIO TV: the focused card has a thin purple edge, the Play button is white though nothing is on it, and the side menu has ten places.">
+          <img class="shot shot-with" src="/shots/1-home-with.jpg" srcset="/shots/1-home-with-960.jpg 960w, /shots/1-home-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="Home with AIO TV: the focused card has a white frame, Play and More info are quiet grey, and the side menu has five icons.">
         </div>
         <p class="line">Whatever the remote is on turns white, and nothing else does, so you find your place from across the room.</p>
       </div>
-      <div class="screen" role="tabpanel" id="screen-title" aria-labelledby="tab-title" hidden>
-        <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/2-title-without.jpg" srcset="/shots/2-title-without-960.jpg 960w, /shots/2-title-without.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A show’s page without AIO TV: a poster beside the backdrop, genres drawn as buttons, and Resume followed by seven small icon buttons.">
-          <img class="shot shot-with" src="/shots/2-title-with.jpg" srcset="/shots/2-title-with-960.jpg 960w, /shots/2-title-with.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A show’s page with AIO TV: no second poster, a bigger summary, and a white Resume followed by Restart, Mark watched and Favourite.">
-        </div>
-        <p class="line">Resume is the one white button, with three round ones beside it. A show has 4 stops in its row, where it had 8.</p>
-      </div>
-      <div class="screen" role="tabpanel" id="screen-episodes" aria-labelledby="tab-episodes" hidden>
-        <div class="frame" style="aspect-ratio: 1600 / 900">
-          <img class="shot shot-without" src="/shots/3-episodes-without.jpg" srcset="/shots/3-episodes-without-960.jpg 960w, /shots/3-episodes-without.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Seasons without AIO TV: a row of tall season posters above the episodes, and a description under every episode.">
-          <img class="shot shot-with" src="/shots/3-episodes-with.jpg" srcset="/shots/3-episodes-with-960.jpg 960w, /shots/3-episodes-with.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Seasons with AIO TV: the seasons as a short row of words with Season 2 in grey, the first episode framed in white, and its description alone.">
-        </div>
-        <p class="line">Seasons are words, so the episodes sit one press below them.</p>
-      </div>
-      <div class="screen" role="tabpanel" id="screen-versions" aria-labelledby="tab-versions" hidden>
-        <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/4-versions-without.jpg" srcset="/shots/4-versions-without-960.jpg 960w, /shots/4-versions-without.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A film’s versions without AIO TV: a Details button at the top and a copy button beside every version.">
-          <img class="shot shot-with" src="/shots/4-versions-with.jpg" srcset="/shots/4-versions-with-960.jpg 960w, /shots/4-versions-with.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A film’s versions with AIO TV: the first version wears a white ring around its whole row, with nothing beside it.">
-        </div>
-        <p class="line">Every press lands on a version: the Details button and each row’s copy button are gone.</p>
-      </div>
-      <div class="screen" role="tabpanel" id="screen-player" aria-labelledby="tab-player" hidden>
-        <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/5-player-without.jpg" srcset="/shots/5-player-without-960.jpg 960w, /shots/5-player-without.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The player without AIO TV: Pause on the left, and a row of unnamed icons on the right with Versions first.">
-          <img class="shot shot-with" src="/shots/5-player-with.jpg" srcset="/shots/5-player-with-960.jpg 960w, /shots/5-player-with.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The player with AIO TV: a thicker seek bar, and Subtitles first after Pause, a white circle with its name written under it.">
-        </div>
-        <p class="line">Subtitles is one press Right from Pause, every time, and says its name when you’re on it.</p>
-      </div>
-      <div class="screen" role="tabpanel" id="screen-subtitles" aria-labelledby="tab-subtitles" hidden>
-        <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/6-subtitles-without.jpg" srcset="/shots/6-subtitles-without-960.jpg 960w, /shots/6-subtitles-without.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The subtitles menu without AIO TV: it opens on Timing, with Style below it and the languages further down.">
-          <img class="shot shot-with" src="/shots/6-subtitles-with.jpg" srcset="/shots/6-subtitles-with-960.jpg 960w, /shots/6-subtitles-with.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The subtitles menu with AIO TV: big rows, Off in white at the top, the playing track in grey, and the languages right below.">
-        </div>
-        <p class="line">The menu opens on Off, right above the languages. A language is 4 presses in, where it was 6.</p>
-      </div>
       <div class="screen" role="tabpanel" id="screen-search" aria-labelledby="tab-search" hidden>
         <div class="frame" style="aspect-ratio: 1600 / 900">
-          <img class="shot shot-without" src="/shots/7-search-without.jpg" srcset="/shots/7-search-without-960.jpg 960w, /shots/7-search-without.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search without AIO TV: the field across the top and the results in rows underneath it.">
-          <img class="shot shot-with" src="/shots/7-search-with.jpg" srcset="/shots/7-search-with-960.jpg 960w, /shots/7-search-with.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search with AIO TV: the field in a column on the left and the results on the right, the first one framed in white.">
+          <img class="shot shot-without" src="/shots/7-search-without.jpg" srcset="/shots/7-search-without-960.jpg 960w, /shots/7-search-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search without AIO TV: the field across the top and the results in rows underneath it.">
+          <img class="shot shot-with" src="/shots/7-search-with.jpg" srcset="/shots/7-search-with-960.jpg 960w, /shots/7-search-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search with AIO TV: the field in a column on the left and the results on the right, the first one framed in white.">
         </div>
         <p class="line">Results sit beside the field, so they stay in view above the TV’s keyboard while you type.</p>
       </div>
       <div class="screen" role="tabpanel" id="screen-recent" aria-labelledby="tab-recent" hidden>
         <div class="frame" style="aspect-ratio: 1600 / 900">
-          <img class="shot shot-without" src="/shots/7-recent-without.jpg" srcset="/shots/7-recent-without-960.jpg 960w, /shots/7-recent-without.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search without AIO TV before typing: recent searches in small type under the field.">
-          <img class="shot shot-with" src="/shots/7-recent-with.jpg" srcset="/shots/7-recent-with-960.jpg 960w, /shots/7-recent-with.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search with AIO TV before typing: each recent search a full-width row under the field, big enough to land on from the sofa.">
+          <img class="shot shot-without" src="/shots/7-recent-without.jpg" srcset="/shots/7-recent-without-960.jpg 960w, /shots/7-recent-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search without AIO TV before typing: recent searches in small type under the field.">
+          <img class="shot shot-with" src="/shots/7-recent-with.jpg" srcset="/shots/7-recent-with-960.jpg 960w, /shots/7-recent-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Search with AIO TV before typing: each recent search a full-width row under the field, big enough to land on from the sofa.">
         </div>
         <p class="line">Before you type, your last searches wait in the left column, one press from the field.</p>
       </div>
       <div class="screen" role="tabpanel" id="screen-rail" aria-labelledby="tab-rail" hidden>
         <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/8-rail-without.jpg" srcset="/shots/8-rail-without-960.jpg 960w, /shots/8-rail-without.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.">
-          <img class="shot shot-with" src="/shots/8-rail-with.jpg" srcset="/shots/8-rail-with-960.jpg 960w, /shots/8-rail-with.jpg 1280w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings.">
+          <img class="shot shot-without" src="/shots/8-rail-without.jpg" srcset="/shots/8-rail-without-960.jpg 960w, /shots/8-rail-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.">
+          <img class="shot shot-with" src="/shots/8-rail-with.jpg" srcset="/shots/8-rail-with-960.jpg 960w, /shots/8-rail-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings.">
         </div>
         <p class="line">Seven places in the middle of the screen, so Left from a page lands on one you use.</p>
       </div>
-      <div class="screen" role="tabpanel" id="screen-pin" aria-labelledby="tab-pin" hidden>
-        <div class="frame" style="aspect-ratio: 1600 / 900">
-          <img class="shot shot-without" src="/shots/9-pin-without.jpg" srcset="/shots/9-pin-without-960.jpg 960w, /shots/9-pin-without.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="A PIN screen without AIO TV: a small text box with tiny dots.">
-          <img class="shot shot-with" src="/shots/9-pin-with.jpg" srcset="/shots/9-pin-with-960.jpg 960w, /shots/9-pin-with.jpg 1600w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit.">
+      <div class="screen" role="tabpanel" id="screen-title" aria-labelledby="tab-title" hidden>
+        <div class="frame" style="aspect-ratio: 1280 / 720">
+          <img class="shot shot-without" src="/shots/2-title-without.jpg" srcset="/shots/2-title-without-960.jpg 960w, /shots/2-title-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A show’s page without AIO TV: a poster beside the backdrop, genres drawn as buttons, and Resume followed by seven small icon buttons.">
+          <img class="shot shot-with" src="/shots/2-title-with.jpg" srcset="/shots/2-title-with-960.jpg 960w, /shots/2-title-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A show’s page with AIO TV: no second poster, a bigger summary, and a white Resume followed by Restart, Mark watched and Favourite.">
         </div>
-        <p class="line">Four rings that fill as you type, and a longer PIN simply adds dots.</p>
+        <p class="line">Resume is the one white button, with three round ones beside it. A show has 4 stops in its row, where it had 8.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-episodes" aria-labelledby="tab-episodes" hidden>
+        <div class="frame" style="aspect-ratio: 1600 / 900">
+          <img class="shot shot-without" src="/shots/3-episodes-without.jpg" srcset="/shots/3-episodes-without-960.jpg 960w, /shots/3-episodes-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Seasons without AIO TV: a row of tall season posters above the episodes, and a description under every episode.">
+          <img class="shot shot-with" src="/shots/3-episodes-with.jpg" srcset="/shots/3-episodes-with-960.jpg 960w, /shots/3-episodes-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Seasons with AIO TV: the seasons as a short row of words with Season 2 in grey, the first episode framed in white, and its description alone.">
+        </div>
+        <p class="line">Seasons are words, so the episodes sit one press below them.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-versions" aria-labelledby="tab-versions" hidden>
+        <div class="frame" style="aspect-ratio: 1280 / 720">
+          <img class="shot shot-without" src="/shots/4-versions-without.jpg" srcset="/shots/4-versions-without-960.jpg 960w, /shots/4-versions-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A film’s versions without AIO TV: a Details button at the top and a copy button beside every version.">
+          <img class="shot shot-with" src="/shots/4-versions-with.jpg" srcset="/shots/4-versions-with-960.jpg 960w, /shots/4-versions-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="A film’s versions with AIO TV: the first version wears a white ring around its whole row, with nothing beside it.">
+        </div>
+        <p class="line">Every press lands on a version: the Details button and each row’s copy button are gone.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-player" aria-labelledby="tab-player" hidden>
+        <div class="frame" style="aspect-ratio: 1280 / 720">
+          <img class="shot shot-without" src="/shots/5-player-without.jpg" srcset="/shots/5-player-without-960.jpg 960w, /shots/5-player-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The player without AIO TV: Pause on the left, and a row of unnamed icons on the right with Versions first.">
+          <img class="shot shot-with" src="/shots/5-player-with.jpg" srcset="/shots/5-player-with-960.jpg 960w, /shots/5-player-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The player with AIO TV: a thicker seek bar, and Subtitles first after Pause, a white circle with its name written under it.">
+        </div>
+        <p class="line">Subtitles is one press Right from Pause, every time, and says its name when you’re on it.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-subtitles" aria-labelledby="tab-subtitles" hidden>
+        <div class="frame" style="aspect-ratio: 1280 / 720">
+          <img class="shot shot-without" src="/shots/6-subtitles-without.jpg" srcset="/shots/6-subtitles-without-960.jpg 960w, /shots/6-subtitles-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The subtitles menu without AIO TV: it opens on Timing, with Style below it and the languages further down.">
+          <img class="shot shot-with" src="/shots/6-subtitles-with.jpg" srcset="/shots/6-subtitles-with-960.jpg 960w, /shots/6-subtitles-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The subtitles menu with AIO TV: big rows, Off in white at the top, the playing track in grey, and the languages right below.">
+        </div>
+        <p class="line">The menu opens on Off, right above the languages. A language is 4 presses in, where it was 6.</p>
       </div>
       <!-- screens:end -->
       <div class="compare" role="radiogroup" aria-label="Show the screen">
@@ -170,7 +174,7 @@
       <a href="https://github.com/miraclx/aio-tv/blob/main/CHANGELOG.md">What’s new</a>
       <a href="https://github.com/miraclx/aio-tv">The repo</a>
     </nav>
-    <p>Version 1.0.0 · MIT or Apache-2.0</p>
+    <p>Version 1.0.0 · MIT or Apache-2.0 · <a href="https://durian.blender.org/">Sintel</a> © Blender Foundation, CC BY 3.0</p>
   </footer>
 </body>
 </html>

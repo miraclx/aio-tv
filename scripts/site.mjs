@@ -2,8 +2,9 @@
 //
 //   node scripts/site.mjs <folder>
 //
-// The folder holds <n>-<screen>-without.png and <n>-<screen>-with.png, the same moment without and with the look; <n> sets
-// the order. site/screens.json gives each screen its tab name, its line and a description of each picture. The pictures are
+// The folder holds <n>-<screen>-without.png and <n>-<screen>-with.png (<n> may carry a letter: 0b-signin), the same moment
+// without and with the look. site/screens.json sets the order, by the journey: each screen's group, its name, its line and a
+// description of each picture. A screen with no pictures yet is left out. The pictures are
 // written to public/shots as JPEG (a full size and a 960-wide one for phones), and the screens' markup goes into
 // public/index.html between the "screens" markers. Re-run it whenever a picture is retaken or a pair is added.
 import {execFileSync} from 'node:child_process';
@@ -30,7 +31,8 @@ for (const file of readdirSync(from)) {
   pair[kind] = join(from, file);
   found.set(screen, pair);
 }
-const pairs = [...found.values()].sort((a, b) => a.n - b.n);
+const order = Object.keys(screens);
+const pairs = [...found.values()].sort((a, b) => order.indexOf(a.screen) - order.indexOf(b.screen));
 const problems = [];
 for (const p of pairs) {
   if (!p.with || !p.without) problems.push(`${p.screen}: has only its "${p.with ? 'with' : 'without'}" picture`);
@@ -82,10 +84,21 @@ console.log(`${pairs.length} screens: ${pairs.map((p) => p.screen).join(', ')}`)
 console.log(`full-size pictures: ${kb(after)}, from ${kb(before)} of PNG`);
 
 function render(list) {
-  const tabs = list
-    .map((p, k) => {
-      const s = screens[p.screen];
-      return `        <button type="button" role="tab" id="tab-${p.screen}" aria-controls="screen-${p.screen}" aria-selected="${k === 0}" tabindex="${k === 0 ? 0 : -1}">${esc(s.name)}</button>`;
+  const groups = [];
+  for (const p of list) {
+    const g = screens[p.screen].group;
+    if (groups.at(-1)?.name !== g) groups.push({name: g, id: `group-${slug(g)}`, items: []});
+    groups.at(-1).items.push(p);
+  }
+  const first = list[0].screen;
+  const tabs = groups
+    .map((g) => {
+      const head = `        <span class="group" id="${g.id}" aria-hidden="true">${esc(g.name)}</span>`;
+      const items = g.items.map((p) => {
+        const on = p.screen === first;
+        return `        <button type="button" role="tab" id="tab-${p.screen}" aria-controls="screen-${p.screen}" aria-describedby="${g.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">${esc(screens[p.screen].name)}</button>`;
+      });
+      return [head, ...items].join('\n');
     })
     .join('\n');
   const panels = list
@@ -93,16 +106,13 @@ function render(list) {
       const s = screens[p.screen];
       const img = (kind) => {
         const z = p.sizes[kind];
-        const srcset = z.small ? ` srcset="/shots/${z.base}-${SMALL}.jpg ${SMALL}w, /shots/${z.base}.jpg ${z.full}w" sizes="(min-width: 1168px) 1120px, calc(100vw - 32px)"` : '';
-        const first = k === 0 && kind === 'with';
-        const load = first ? 'fetchpriority="high"' : 'loading="lazy"';
-        const label = kind === 'with' ? 'with' : 'without';
-        return `          <img class="shot shot-${label}" src="/shots/${z.base}.jpg"${srcset} width="${z.full}" height="${z.height}" ${load} decoding="async" draggable="false" alt="${esc(s[kind])}">`;
+        const srcset = z.small ? ` srcset="/shots/${z.base}-${SMALL}.jpg ${SMALL}w, /shots/${z.base}.jpg ${z.full}w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)"` : '';
+        const load = k === 0 && kind === 'with' ? 'fetchpriority="high"' : 'loading="lazy"';
+        return `          <img class="shot shot-${kind}" src="/shots/${z.base}.jpg"${srcset} width="${z.full}" height="${z.height}" ${load} decoding="async" draggable="false" alt="${esc(s[kind])}">`;
       };
-      const ratio = `${p.sizes.with.full} / ${p.sizes.with.height}`;
       return [
         `      <div class="screen" role="tabpanel" id="screen-${p.screen}" aria-labelledby="tab-${p.screen}"${k === 0 ? '' : ' hidden'}>`,
-        `        <div class="frame" style="aspect-ratio: ${ratio}">`,
+        `        <div class="frame" style="aspect-ratio: ${p.sizes.with.full} / ${p.sizes.with.height}">`,
         img('without'),
         img('with'),
         `        </div>`,
@@ -111,7 +121,11 @@ function render(list) {
       ].join('\n');
     })
     .join('\n');
-  return `      <div class="tabs" role="tablist" aria-label="Screens">\n${tabs}\n      </div>\n${panels}`;
+  return `      <div class="tabs" role="tablist" aria-label="Screens" aria-orientation="vertical">\n${tabs}\n      </div>\n${panels}`;
+}
+
+function slug(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 function dimensions(file) {

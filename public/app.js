@@ -3,6 +3,38 @@ const stage = document.getElementById('look');
 const tabs = [...stage.querySelectorAll('[role="tab"]')];
 const radios = [...stage.querySelectorAll('[role="radio"]')];
 const status = document.querySelector('.status');
+const list = stage.querySelector('[role="tablist"]');
+
+// The screens are a column on a wide screen and a row of chips on a narrow one; the arrows follow.
+const wide = matchMedia('(min-width: 960px)');
+const orient = () => list.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal');
+wide.addEventListener('change', () => {
+  orient();
+  edges();
+});
+orient();
+
+// The row of chips fades at an edge only while there's more that way.
+function edges() {
+  const more = [];
+  if (!wide.matches) {
+    if (list.scrollLeft > 2) more.push('left');
+    if (list.scrollLeft + list.clientWidth < list.scrollWidth - 2) more.push('right');
+  }
+  list.dataset.more = more.join(' ');
+}
+list.addEventListener('scroll', edges, {passive: true});
+addEventListener('resize', edges);
+edges();
+
+// Bring a chip into the row's view without moving the page.
+function reveal(tab) {
+  if (wide.matches) return;
+  const pad = 24;
+  const l = tab.offsetLeft - list.offsetLeft;
+  if (l < list.scrollLeft + pad) list.scrollLeft = l - pad - 40;
+  else if (l + tab.offsetWidth > list.scrollLeft + list.clientWidth - pad) list.scrollLeft = l + tab.offsetWidth - list.clientWidth + pad + 56;
+}
 
 // ---------- Screens ----------
 function choose(tab) {
@@ -14,6 +46,7 @@ function choose(tab) {
   }
   load(tab);
   load(tabs[tabs.indexOf(tab) + 1]);
+  reveal(tab);
 }
 
 // A screen's pictures load when you head for its tab, so they're there when it opens.
@@ -121,10 +154,11 @@ function nearest(from, [dx, dy]) {
   const a = from.getBoundingClientRect();
   const ay = a.top + a.height / 2;
   const options = [];
+  const far = [];
   for (const el of focusables()) {
     if (el === from) continue;
-    // A row of tabs or radios is one stop for Up and Down: its chosen one.
-    if (dy && el.tabIndex < 0) continue;
+    // Coming from outside, a group of tabs or radios is one stop: its chosen one.
+    if (el.tabIndex < 0) continue;
     const b = el.getBoundingClientRect();
     const by = b.top + b.height / 2;
     let along;
@@ -134,12 +168,21 @@ function nearest(from, [dx, dy]) {
       across = b.right < a.left ? a.left - b.right : b.left > a.right ? b.left - a.right : 0;
     } else {
       along = dx > 0 ? b.left - a.right : a.left - b.right;
-      if (Math.abs(by - ay) > Math.max(a.height, b.height) / 2) continue;
       across = Math.abs(by - ay);
+      // Level with you first; something higher or lower only when nothing is.
+      if (across > Math.max(a.height, b.height) / 2) {
+        if (along >= -4) far.push({el, along: Math.max(along, 0) + across, across});
+        continue;
+      }
     }
     if (along >= -4) options.push({el, along: Math.max(along, 0), across});
   }
+  if (!options.length) options.push(...far);
   if (!options.length) return null;
+  // Up and Down keep to what's straight above or below, when there's something there and it's near.
+  const closest = Math.min(...options.map((o) => o.along));
+  const straight = dy ? options.filter((o) => o.across === 0 && o.along <= closest + 200) : [];
+  if (straight.length) options.splice(0, options.length, ...straight);
   const row = Math.min(...options.map((o) => o.along)) + 24;
   return options.filter((o) => o.along <= row).sort((p, q) => p.across - q.across || p.along - q.along)[0].el;
 }
@@ -167,15 +210,26 @@ document.addEventListener('keydown', (e) => {
     go(here);
     return;
   }
+  // Along a group's own axis, the arrows walk it and choose as they go: the screens go down a column on a wide screen.
   const row = here.matches('[role="tab"]') ? tabs : here.matches('[role="radio"]') ? radios : null;
-  if (row && dir[0]) {
-    const next = row[row.indexOf(here) + dir[0]];
+  const step = row === tabs && wide.matches ? dir[1] : dir[0];
+  if (row && step) {
+    const next = row[row.indexOf(here) + step];
     if (next) {
       e.preventDefault();
       go(next);
       next.click();
       return;
     }
+  }
+  // Beside the column, the picture's control: Right from any screen reaches it, and Left comes back to the screen.
+  if (wide.matches && row === tabs && dir[0] > 0) {
+    e.preventDefault();
+    return go(radios.find((r) => r.tabIndex === 0));
+  }
+  if (wide.matches && row === radios && dir[0] < 0) {
+    e.preventDefault();
+    return go(tabs.find((t) => t.tabIndex === 0));
   }
   const target = nearest(here, dir);
   e.preventDefault();

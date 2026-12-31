@@ -6,7 +6,7 @@
   --line: rgb(255 255 255 / 0.1);
   --grey: #2a2a2e;
   --grey-up: #36363b;
-  --wide: 1120px;
+  --wide: 1240px;
   --pad: 24px;
   color-scheme: dark;
 }
@@ -81,17 +81,30 @@ h1 {
   color: var(--dim);
 }
 
-/* ---------- The screens ---------- */
+/* ---------- The screens ----------
+   On a wide screen, a column of screens on the left, grouped by the journey, the way the look keeps its own places in a
+   column; the picture on the right, the control above it and its line below. On a narrow one, a row of chips. */
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px 24px;
-  align-items: center;
+  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 0 44px;
 }
-.tabs { grid-column: 1; grid-row: 1; display: flex; gap: 4px; flex-wrap: wrap; }
-.compare { grid-column: 2; grid-row: 1; display: flex; gap: 4px; }
-.screen { grid-column: 1 / -1; grid-row: 2; }
+.tabs { grid-column: 1; grid-row: 1 / 4; display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+.compare { grid-column: 2; grid-row: 1; justify-self: end; display: flex; gap: 4px; margin-bottom: 14px; }
+.screen:not([hidden]) { display: contents; }
 .screen[hidden] { display: none; }
+.frame { grid-column: 2; grid-row: 2; }
+.line { grid-column: 2; grid-row: 3; }
+
+.group {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgb(255 255 255 / 0.5);
+  padding: 18px 14px 7px;
+}
+.group:first-child { padding-top: 12px; }
 
 .tabs button,
 .compare button {
@@ -106,6 +119,7 @@ h1 {
   cursor: pointer;
   white-space: nowrap;
 }
+.tabs button { text-align: left; padding: 9px 14px; }
 .tabs button:hover,
 .compare button:hover { color: #fff; }
 .tabs button[aria-selected="true"],
@@ -227,6 +241,38 @@ h3 { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 600; color: #fff
 .end nav a:focus-visible { box-shadow: none; }
 .end p { margin: 0; color: var(--dim); }
 
+/* ---------- Narrow: one row of chips that scrolls sideways, fading where there's more ---------- */
+@media (max-width: 959px) {
+  .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; }
+  .tabs {
+    grid-row: 1;
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--pad));
+    padding-inline: var(--pad);
+    scroll-padding-inline: var(--pad);
+    --fade-left: 0px;
+    --fade-right: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  }
+  .tabs[data-more~="left"] { --fade-left: 40px; }
+  .tabs[data-more~="right"] { --fade-right: 56px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { flex: none; padding: 11px 16px; }
+  /* A group is a thin rule between chips. */
+  .group { flex: none; align-self: center; width: 1px; height: 20px; padding: 0; margin: 0 6px; background: rgb(255 255 255 / 0.16); overflow: hidden; color: transparent; }
+  .group:first-child { display: none; }
+  /* The picture, then the control under your thumb, then its line. */
+  .frame { grid-column: 1; grid-row: 2; }
+  .compare { grid-column: 1; grid-row: 3; justify-self: stretch; margin: 0; }
+  .compare button { flex: 1; }
+  .line { grid-column: 1; grid-row: 4; margin-top: 0; min-height: 0; }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
   :root { --pad: 16px; }
@@ -234,24 +280,8 @@ h3 { margin: 0; font-size: 19px; line-height: 1.4; font-weight: 600; color: #fff
   .top { height: 60px; }
   .intro { padding: 20px 0 24px; }
   .lede { margin-top: 14px; }
-  .stage { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: calc(-1 * var(--pad));
-    padding-inline: var(--pad);
-    scroll-padding-inline: var(--pad);
-  }
-  .tabs::-webkit-scrollbar { display: none; }
-  /* On a phone: the picture, then the control under your thumb, then its line. */
-  .screen:not([hidden]) { display: contents; }
-  .frame { grid-row: 2; }
-  .compare { grid-column: 1; grid-row: 3; }
-  .compare button { flex: 1; }
-  .line { grid-row: 4; }
+  .stage { gap: 12px; }
   .frame { border-radius: 8px; }
-  .line { margin-top: 0; min-height: 0; }
   .use { padding-top: 56px; }
   h2 { font-size: 24px; }
   .ways { margin-top: 20px; }
