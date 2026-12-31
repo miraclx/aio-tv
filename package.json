@@ -1,0 +1,15 @@
+{
+  "name": "aio-tv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A TV look for the AIOStreams app.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
