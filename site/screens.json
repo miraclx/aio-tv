@@ -1,0 +1,56 @@
+{
+  "home": {
+    "name": "Home",
+    "line": "Whatever the remote is on turns white, and nothing else does, so you find your place from across the room.",
+    "without": "Home without AIO TV: the focused card has a thin purple edge, the Play button is white though nothing is on it, and the side menu has ten places.",
+    "with": "Home with AIO TV: the focused card has a white frame, Play and More info are quiet grey, and the side menu has five icons."
+  },
+  "title": {
+    "name": "A title",
+    "line": "Resume is the one white button, with three round ones beside it. A show has 4 stops in its row, where it had 8.",
+    "without": "A show’s page without AIO TV: a poster beside the backdrop, genres drawn as buttons, and Resume followed by seven small icon buttons.",
+    "with": "A show’s page with AIO TV: no second poster, a bigger summary, and a white Resume followed by Restart, Mark watched and Favourite."
+  },
+  "episodes": {
+    "name": "Episodes",
+    "line": "Seasons are words, so the episodes sit one press below them.",
+    "without": "Seasons without AIO TV: a row of tall season posters above the episodes, and a description under every episode.",
+    "with": "Seasons with AIO TV: the seasons as a short row of words with Season 2 in grey, the first episode framed in white, and its description alone."
+  },
+  "versions": {
+    "name": "Versions",
+    "line": "Every press lands on a version: the Details button and each row’s copy button are gone.",
+    "without": "A film’s versions without AIO TV: a Details button at the top and a copy button beside every version.",
+    "with": "A film’s versions with AIO TV: the first version wears a white ring around its whole row, with nothing beside it."
+  },
+  "player": {
+    "name": "Player",
+    "line": "Subtitles is one press Right from Pause, every time, and says its name when you’re on it.",
+    "without": "The player without AIO TV: Pause on the left, and a row of unnamed icons on the right with Versions first.",
+    "with": "The player with AIO TV: a thicker seek bar, and Subtitles first after Pause, a white circle with its name written under it."
+  },
+  "subtitles": {
+    "name": "Subtitles",
+    "line": "The menu opens on Off, right above the languages. A language is 4 presses in, where it was 6.",
+    "without": "The subtitles menu without AIO TV: it opens on Timing, with Style below it and the languages further down.",
+    "with": "The subtitles menu with AIO TV: big rows, Off in white at the top, the playing track in grey, and the languages right below."
+  },
+  "search": {
+    "name": "Search",
+    "line": "Results sit beside the field, so they stay in view above the TV’s keyboard while you type.",
+    "without": "Search without AIO TV: the field across the top and the results in rows underneath it.",
+    "with": "Search with AIO TV: the field in a column on the left and the results on the right, the first one framed in white."
+  },
+  "rail": {
+    "name": "Side menu",
+    "line": "Seven places, each with its name, and You at the top.",
+    "without": "The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.",
+    "with": "The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings."
+  },
+  "pin": {
+    "name": "PIN",
+    "line": "A PIN shows as big rings that fill as you type, easy to count from the sofa.",
+    "without": "A PIN screen without AIO TV: a small text box with tiny dots.",
+    "with": "A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit."
+  }
+}
