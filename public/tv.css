@@ -860,8 +860,8 @@ html[data-tv][data-pointer-focus] [data-page="search"] [data-ui="search-input"]:
 html[data-tv] [data-page="search"] [data-ui="search-input"]::placeholder {
   color: var(--muted);
 }
-/* Suggestions and recent searches: a column of TV-sized rows under the field, four of them above the keyboard. In
-   focus, white like every control. */
+/* Suggestions and recent searches: a column of TV-sized rows under the field, four of them above the keyboard. Plain
+   at rest, since a grey pill would read as chosen (TV audit, 31 Dec); in focus, white like every control. */
 html[data-tv] [data-page="search"] :is([data-ui="search-suggestions"], [data-ui="search-history"] > ul) {
   display: flex;
   flex-direction: column;
@@ -878,7 +878,7 @@ html[data-tv] [data-page="search"] :is([data-ui="search-suggestion"], [data-ui="
   padding: 0 1rem !important;
   gap: 0.625rem;
   border-radius: 0.75rem;
-  background-color: var(--tv-chosen);
+  background-color: transparent;
   color: rgb(255 255 255);
   font-size: 1.125rem;
   transition: background-color 140ms, color 140ms;
@@ -1107,4 +1107,38 @@ html[data-tv] [data-ui="auth-card"] > .overflow-hidden .UI-BasicField__field {
    itself (owner, 31 Dec). */
 html[data-tv] [data-ui="seek-bar-track"] :is([data-ui="seek-bar-progress"], [data-ui="seek-bar-buffered"]) {
   border-radius: 999px;
+}
+
+/* ---------- From the TV audit ---------- */
+
+/* Words the audit found under the 1rem floor (10 to 14 px), a size up (owner, 31 Dec): the filter pills over a grid, a
+   season's "2025 · 8 episodes", episode dates, "All episodes", the calendar's weekdays, the settings group names, the
+   settings rows that can only be changed on a phone, the trailer list and the age rating. Labels in capitals take
+   0.875rem, as elsewhere. Buttons carry their own size, so "All episodes" is sized on the button, not its row. */
+html[data-tv] :is([data-ui="pill-tab"], [data-ui="filter-chip"]),
+html[data-tv] :is([data-ui="season-summary"], [data-ui="episode-meta"]),
+html[data-tv] [data-ui="media-row-action"] .UI-Button__root,
+html[data-tv] [data-ui="calendar-grid"] > :first-child > div {
+  font-size: 1rem !important;
+}
+html[data-tv] [data-ui="settings-tabs"] p.uppercase,
+html[data-tv] [data-ui="dialog"][data-name="trailers"] p.uppercase,
+html[data-tv] [data-ui="item-meta"] [data-name="age-rating"] > span {
+  font-size: 0.875rem !important;
+}
+html[data-tv] [data-ui="settings-card-item"] :is(p, span) {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+}
+html[data-tv] [data-ui="trailer"] p {
+  font-size: 1.125rem !important;
+}
+/* The watched marks stay the app's colour, but hold up on any picture: the title page's tick a shade lighter with a
+   thin dark edge, so it holds at least 3 to 1 even on pale art, and the tick disc on a poster with a dark ring that parts it from bright art. */
+html[data-tv] [data-ui="item-action"][data-name="watched"][data-active] svg {
+  color: rgb(var(--color-brand-200)) !important;
+  filter: drop-shadow(0 0 0.0625rem rgb(0 0 0)) drop-shadow(0 0 0.0625rem rgb(0 0 0)) drop-shadow(0 0 0.1875rem rgb(0 0 0 / 0.5));
+}
+html[data-tv] [data-ui="watched-badge"] {
+  box-shadow: 0 0 0 0.125rem rgb(0 0 0 / 0.45);
 }
