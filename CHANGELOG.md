@@ -1,5 +1,12 @@
 # What’s new
 
+## 1.0.3 (2026-12-31)
+
+What changed on screen, checked against AIOStreams 2.39.4.
+
+- The progress bar on a card stays in sight when the card is in focus. It sits a little inside the picture’s edge with round
+  ends, so the white frame goes round it, and nothing moves as you step from card to card.
+
 ## 1.0.2 (2026-12-31)
 
 What changed on screen, checked against AIOStreams 2.39.4.

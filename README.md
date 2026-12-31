@@ -17,7 +17,7 @@ On. Phones, tablets and computers keep the app’s own look.
 address**, and press **Add**:
 
 ```
-https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.2/tv.css
+https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.3/tv.css
 ```
 
 It follows your account, so every TV you sign in on wears it. (The **Custom CSS** box holds 20,000 characters, too few for the

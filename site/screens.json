@@ -6,6 +6,13 @@
     "without": "Who’s watching without AIO TV: the face in focus grows, with a purple edge, and its name looks like the others.",
     "with": "Who’s watching with AIO TV: round faces at their own size, a round white ring on the one in focus, its name in white and the others in grey."
   },
+  "busy": {
+    "group": "Getting in",
+    "name": "Opening a profile",
+    "line": "The face you pressed keeps its white ring while the profile opens, breathing slowly so you know it heard you.",
+    "without": "Opening a profile without AIO TV: the white ring gone and a purple ring pulsing in its place.",
+    "with": "Opening a profile with AIO TV: the white ring staying on the face you pressed and breathing slowly, its name still white, the other faces dimmed."
+  },
   "signin": {
     "group": "Getting in",
     "name": "Signing in",
@@ -18,14 +25,14 @@
     "name": "PIN",
     "line": "Four rings that fill as you type, and a longer PIN simply adds dots.",
     "without": "A PIN screen without AIO TV: a small text box with tiny dots.",
-    "with": "A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit."
+    "with": "A PIN screen with AIO TV: four spaced rings under the name, filling one per digit."
   },
   "home": {
     "group": "Finding something",
     "name": "Home",
     "line": "Whatever the remote is on turns white, and nothing else does, so you find your place from across the room.",
     "without": "Home without AIO TV: the focused card has a thin purple edge, the Play button is white though nothing is on it, and the side menu has ten places.",
-    "with": "Home with AIO TV: the focused card has a white frame, Play and More info are quiet grey, and the side menu has five icons."
+    "with": "Home with AIO TV: the focused card has a white frame, the banner says what the title is (its logo, year, genres, rating and two lines of its story), and the side menu has six icons."
   },
   "cardmenu": {
     "group": "Finding something",
@@ -39,14 +46,14 @@
     "name": "Search",
     "line": "Results sit beside the field, so they stay in view above the TV’s keyboard while you type.",
     "without": "Search without AIO TV: the field across the top and the results in rows underneath it.",
-    "with": "Search with AIO TV: the field in a column on the left and the results on the right, the first one framed in white."
+    "with": "Search with AIO TV: the field in a column on the left, framed in white while you type, and the results on the right."
   },
   "recent": {
     "group": "Finding something",
     "name": "Recent searches",
     "line": "Before you type, your last searches wait in the left column, one press from the field.",
     "without": "Search without AIO TV before typing: recent searches in small type under the field.",
-    "with": "Search with AIO TV before typing: each recent search a full-width row under the field, big enough to land on from the sofa."
+    "with": "Search with AIO TV before typing: each recent search a plain row a size up under the field, big enough to land on from the sofa."
   },
   "discover": {
     "group": "Finding something",
@@ -67,7 +74,7 @@
     "name": "A title",
     "line": "Resume is the one white button, with three round ones beside it. A show has 4 stops in its row, where it had 8.",
     "without": "A show’s page without AIO TV: a poster beside the backdrop, genres drawn as buttons, and Resume followed by seven small icon buttons.",
-    "with": "A show’s page with AIO TV: no second poster, a bigger summary, and a white Resume followed by Restart, Mark watched and Favourite."
+    "with": "A show’s page with AIO TV: no second poster, a bigger summary, and a white Resume followed by Restart, Mark watched and Favorite."
   },
   "episodes": {
     "group": "Choosing",
@@ -86,9 +93,9 @@
   "player": {
     "group": "Watching",
     "name": "Player",
-    "line": "Subtitles is one press Right from Pause, every time, and says its name when you’re on it.",
-    "without": "The player without AIO TV: Pause on the left, and a row of unnamed icons on the right with Versions first.",
-    "with": "The player with AIO TV: a thicker seek bar, and Subtitles first after Pause, a white circle with its name written under it."
+    "line": "Subtitles is one press Right from Play, every time, and says its name when you’re on it.",
+    "without": "The player without AIO TV: Play on the left, and a row of unnamed icons on the right with Versions first.",
+    "with": "The player with AIO TV: a thicker seek bar, and Subtitles first after Play, a white circle with its name written under it."
   },
   "subtitles": {
     "group": "Watching",
