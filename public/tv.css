@@ -1030,8 +1030,9 @@ html[data-tv] [data-ui="tv-rail"] [data-ui="nav-item"][data-name="account"] + di
    little smaller than a dot, so a dot covers its ring whole even where a TV's own monospace font places it a pixel off. The
    field grows with its digits where the engine can (field-sizing) and stays centred even when wider than the card (a
    12-digit PIN is about 650 px); elsewhere it stays four wide and scrolls. Its box always ends half a space past the
-   last dot, so half a space of padding at the start keeps the dots centred. A line under it is grey at rest and white
-   in focus; nothing changes size. */
+   last dot, so half a space of padding at the start keeps the dots centred. The PIN carries its own focus, with no
+   line or frame: dots and rings are grey when focus is elsewhere (Continue, Back) and white on the field (owner,
+   31 Dec). The grey is solid, not see-through, so a grey dot hides its grey ring too. */
 html[data-tv] input[type="password"][inputmode="numeric"] {
   --tv-pin-pitch: 2ch;
   box-sizing: content-box;
@@ -1045,23 +1046,23 @@ html[data-tv] input[type="password"][inputmode="numeric"] {
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
-  padding: 0 0 0.25rem 0.5ch;
+  padding: 0 0 0 0.5ch;
   text-align: start;
   border: 0;
-  border-bottom: 0.1875rem solid rgb(255 255 255 / 0.25);
   border-radius: 0;
   box-shadow: none;
+  --tv-pin: rgb(136 136 136);
   font: 700 2.75rem/1 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   letter-spacing: 1ch;
   text-indent: 0.5ch;
-  color: rgb(255 255 255);
+  color: var(--tv-pin);
   caret-color: transparent;
   background-color: transparent;
   background-image:
-    radial-gradient(circle at center, transparent 0.165ch, rgb(255 255 255 / 0.55) 0.185ch 0.235ch, transparent 0.255ch),
-    radial-gradient(circle at center, transparent 0.165ch, rgb(255 255 255 / 0.55) 0.185ch 0.235ch, transparent 0.255ch),
-    radial-gradient(circle at center, transparent 0.165ch, rgb(255 255 255 / 0.55) 0.185ch 0.235ch, transparent 0.255ch),
-    radial-gradient(circle at center, transparent 0.165ch, rgb(255 255 255 / 0.55) 0.185ch 0.235ch, transparent 0.255ch);
+    radial-gradient(circle at center, transparent 0.165ch, var(--tv-pin) 0.185ch 0.235ch, transparent 0.255ch),
+    radial-gradient(circle at center, transparent 0.165ch, var(--tv-pin) 0.185ch 0.235ch, transparent 0.255ch),
+    radial-gradient(circle at center, transparent 0.165ch, var(--tv-pin) 0.185ch 0.235ch, transparent 0.255ch),
+    radial-gradient(circle at center, transparent 0.165ch, var(--tv-pin) 0.185ch 0.235ch, transparent 0.255ch);
   background-size: var(--tv-pin-pitch) 1.6em;
   background-position: 0 -0.015em, calc(var(--tv-pin-pitch) * 1) -0.015em, calc(var(--tv-pin-pitch) * 2) -0.015em,
     calc(var(--tv-pin-pitch) * 3) -0.015em;
@@ -1075,8 +1076,18 @@ html[data-tv] input[type="password"][inputmode="numeric"] {
   }
 }
 html[data-tv] input[type="password"][inputmode="numeric"]:focus-visible {
+  --tv-pin: rgb(255 255 255);
   box-shadow: none !important;
-  border-color: transparent transparent rgb(255 255 255) !important;
+  border-color: transparent !important;
+}
+/* On the PIN step of "Who's watching" the face and name already say whose profile it is, so the app's logo above them
+   goes and the step moves up by its height (owner, 31 Dec). It stays on the picker itself and on plain sign-in. The step
+   has no name of its own, so this asks for :has (Chromium 105); older TVs simply keep the logo. */
+html[data-tv] [data-page="sign-in"][data-name="user-picker"]:has(input[type="password"][inputmode="numeric"]) > div > :first-child {
+  display: none !important;
+}
+html[data-tv] [data-page="sign-in"][data-name="user-picker"]:has(input[type="password"][inputmode="numeric"]) > div > :nth-child(2) {
+  margin-top: 0 !important;
 }
 /* Its name and help centred over it: on "Who's watching" the fields follow the profile's name; on the sign-in page the
    PIN slides in below the password. */

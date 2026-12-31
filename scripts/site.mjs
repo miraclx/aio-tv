@@ -23,7 +23,7 @@ if (!from) fail('Usage: node scripts/site.mjs <folder of <n>-<screen>-{without,w
 const screens = JSON.parse(readFileSync(join(ROOT, 'site/screens.json'), 'utf8'));
 const found = new Map();
 for (const file of readdirSync(from)) {
-  const m = /^(\d+)-([a-z0-9-]+)-(without|with)\.png$/.exec(file);
+  const m = /^(\d+)[a-z]?-([a-z0-9-]+)-(without|with)\.png$/.exec(file); // 7b-… sits after 7-…
   if (!m) continue;
   const [, n, screen, kind] = m;
   const pair = found.get(screen) ?? {n: Number(n), screen};
