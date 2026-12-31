@@ -1,0 +1,7 @@
+# The site's copy of the sheet, the release the page names (tests/site.test.mjs keeps it equal to tv.css), for previews and
+# for pasting into a server's App custom CSS. Any page may read it; installs use the tag address in the README.
+/tv.css
+  Access-Control-Allow-Origin: *
+  Content-Type: text/css; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff

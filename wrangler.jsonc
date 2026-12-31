@@ -1,14 +1,7 @@
 {
   "name": "aio-tv",
-  "main": "src/index.js",
   "compatibility_date": "2026-11-08",
   "workers_dev": true,
-  // The Worker answers /tv.css itself; everything else is a file in public/.
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS",
-    "run_worker_first": ["/tv.css"]
-  },
-  // The Worker carries the sheet as text, from the one tv.css at the repo's root.
-  "rules": [{ "type": "Text", "globs": ["**/*.css"], "fallthrough": true }]
+  // The site is files only: public/, with public/_headers for the sheet's own headers. No code runs.
+  "assets": { "directory": "./public" }
 }
