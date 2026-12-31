@@ -41,12 +41,14 @@ What changed on the sofa, measured on the stand-in server:
 
 ### White means where you are
 
-Whatever the remote is on turns white, and nothing else is ever white. A button, a tab or a menu row fills white with dark
-words; a poster, an episode or a row in a list gets a thin white ring just inside its edge.
+Whatever the remote is on turns white, and nothing else is ever white. A button, a tab or a one-line row (a menu’s, a suggestion
+or recent search) fills white with dark words. A poster, an episode, or a row with a picture or several lines (a stream, a
+calendar entry, a trailer) gets a thin white ring just inside its edge.
 
 Why: from across a room, one sign is easy to follow. The app painted some buttons white when you weren’t on them, Play among
 them, so on the title page you couldn’t tell where you were. A search field had two marks at once, a coloured edge and a ring.
-Now Play is a stronger grey than the buttons beside it, so it still reads first, and it turns white only when you’re on it.
+Now Play is a stronger grey than the buttons beside it, so it still reads first, and it turns white only when you’re on it. Sign
+in and Continue, the main action of their screens, wear the same stronger grey.
 
 White also means the arrows will move from there. Once a click or a tap hands the page to the pointer, the app stops moving
 focus with the arrows, and the white goes too. It used to stay: a window left and come back showed Audio in white while Left and
@@ -64,11 +66,20 @@ thin line that thickens while you’re on it.
 
 ### One sign for chosen
 
-What’s chosen but not where you are is a quiet grey: the page you’re on in the side menu, the season, the subtitle that’s
-playing, “Resume from” or “From the start”. Its neighbours are words alone.
+What’s chosen but not where you are is a quiet grey: the page you’re on in the side menu, the season, the subtitle or speed
+that’s on, “Resume from” or “From the start”, and “Playing” beside the stream you’re watching. Its neighbours are words alone,
+and so are buttons like “All episodes” or “Try again” until you’re on them.
 
-Why: grey never looks like white, so chosen and focused never get mixed up. One round marked a chosen button with a tick as
-well as the grey, and the maker’s answer was that two signs for one thing is one too many.
+The round buttons on a title page are the same quiet grey at rest. They’re never read as chosen because of their shape: a chosen
+thing is one grey pill among plain words, and a row of round buttons is grey shapes side by side.
+
+One mark keeps the app’s own colour: a watched title’s tick stays purple, on its poster and on its title page, because purple is
+the app’s colour for “done” and for progress. On a title page it’s a lighter purple with a thin dark edge, so it holds on any
+picture.
+
+Why: grey never looks like white, so chosen and focused never get mixed up. One round marked a chosen button with a tick as well
+as the grey, and the maker’s answer was that two signs for one thing is one too many. The app’s player menus did exactly that,
+with a tick, grey and bold on the track that’s on; on TVs it’s the grey alone.
 
 ### Less on each screen
 
@@ -105,7 +116,8 @@ its own TV apps; a computer with TV layout on still showed them.
 
 ### Calm to run
 
-Frosted glass behind menus is off, and nothing animates but colour.
+Frosted glass behind menus is off, nothing grows when you’re on it, and dialogs and menus open in place instead of zooming or
+sliding in. The sign-in screen keeps its own small motion: the app drives it itself, and a style sheet can’t stop it.
 
 Why: frosted glass is redrawn on every frame something moves under it, the costliest effect there is on a TV box.
 
@@ -125,9 +137,10 @@ Why: frosted glass is redrawn on every frame something moves under it, the costl
 
 ### A title page
 
-- The row of buttons is Play or Resume, Restart, Trailers, Mark watched and Favourite. Random, Rate, Add to playlist, Drop and
-  Watch together are gone on TVs; they’re still in the app everywhere else. Why: a show went from 8 stops to 4, a film from 6 to
-  3, close to Swiftfin’s one Play and at most four round buttons.
+- The row of buttons is Play or Resume, Restart, Trailers, Mark watched and Favourite. Random, Rate, Add to playlist, Drop,
+  Watch together and Play on another device are gone on TVs; they’re still in the app everywhere else. Play on another device
+  turns up late, once another device answers, and pushed Watched and Favourite along while you pressed. Why: a show went from 8
+  stops to 4, a film from 6 to 3, close to Swiftfin’s one Play and at most four round buttons.
 - Trailers is a round button like the others, saying “Trailer” or “Trailers” when you’re on it.
 - No poster beside the backdrop and the logo: it was a third copy of the same art, and the words get its room.
 - Genres are plain words with dots between them. They looked like buttons, and a remote can’t reach them.
@@ -189,6 +202,9 @@ quiet grey box, so it reads as a field from across the room.
 - No logo at the top: it was a picture, never a stop, and You sits there now. The logo stays on the sign-in and profile screens,
   where it’s the one sign of whose app this is.
 - Folded, each place is a clean circle; open, a pill with its name. The page you’re on is grey.
+- The menu’s icons and names sit inside the twentieth kept clear at the edge, and stay put as it opens. The page moves along
+  with it, so the gap to the first poster stays. The same holds for the floating menu, and for panels that slide in from the
+  side, such as the player’s list of streams.
 - The places sit in the middle of the screen, with You at the top and Settings at the bottom. Why: Left from the middle of a
   page lands on a place you go to, such as Calendar, rather than on Settings, and the column balances. Nuvio’s side menu does
   the same.
@@ -278,12 +294,13 @@ The look aims at names the app gives its parts: a button’s name, a menu’s, a
 rule aimed at it stops working on every TV, and nothing on screen says so.
 
 So once a day this repository on GitHub fetches the newest AIOStreams release and looks for every one of those names in it. On
-release 2.39.4 it found all 159, used by 174 rules. When one goes missing, it opens one issue naming each lost part and what TV
+release 2.39.4 it found all 215, used by 215 rules. When one goes missing, it opens one issue naming each lost part and what TV
 viewers lose with it. Until it’s fixed, any part that still fits keeps working. How the check works:
 [How it’s kept working](README.md#how-its-kept-working).
 
-The look is one file, [`tv.css`](tv.css), with each rule’s why written above it. Every TV that runs the app reads all of it: the
-app needs a newer browser engine than anything the look uses.
+The look is one file, [`tv.css`](tv.css), with each rule’s why written above it. Nearly every rule works on any TV that runs the
+app (Chromium 92 or later). Two use newer features, and an older TV simply keeps the app’s own look there: the PIN screen’s
+rings need Chromium 123 (older TVs show plain dots), and dropping the logo from the PIN step needs Chromium 105.
 
 Not yet tried: a real TV’s own keyboard on Search, whose size the design assumed (half the screen). The look was walked on the
 stand-in server and seen on a computer with TV layout on.

@@ -17,7 +17,7 @@ On. Phones, tablets and computers keep the app’s own look.
 address**, and press **Add**:
 
 ```
-https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.0/tv.css
+https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.1/tv.css
 ```
 
 It follows your account, so every TV you sign in on wears it. (The **Custom CSS** box holds 20,000 characters, too few for the
@@ -43,7 +43,7 @@ The look aims at names the app gives its parts: `data-ui` and `data-name` values
 So once a day GitHub fetches the newest release’s source, reads it as text (it is never built or run), and looks for every name
 the sheet uses: in the web app (`packages/web`) and in the kit of parts it is built from (`packages/ui`). Names that come from a
 library the app bundles, the message stack’s and the switches’ `data-state`, count as there while the app still lists the
-library. On release 2.39.4 it found all 159, used by 174 rules.
+library. On release 2.39.4 it found all 215, used by 215 rules.
 
 When something is gone, an issue opens: “AIOStreams v2.40.0: the TV look lost 2 part(s)”. It lists each missing name, the rules
 that use it with their lines, and what TV viewers lose, in the words of the comment above the rule. An open issue with the same

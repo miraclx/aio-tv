@@ -3,15 +3,15 @@
     "group": "Getting in",
     "name": "Who’s watching",
     "line": "A round white ring and a white name show whose face you’re on, and a padlock marks the ones with a PIN.",
-    "without": "Who’s watching without AIO TV: the profiles in the app’s own look, with a coloured edge on the one in focus.",
-    "with": "Who’s watching with AIO TV: round faces at their own size, a round white ring on the one in focus and its name in white."
+    "without": "Who’s watching without AIO TV: the face in focus grows, with a purple edge, and its name looks like the others.",
+    "with": "Who’s watching with AIO TV: round faces at their own size, a round white ring on the one in focus, its name in white and the others in grey."
   },
   "signin": {
     "group": "Getting in",
     "name": "Signing in",
-    "line": "The heading, the help and the code you type on your phone are big enough to read from across the room.",
-    "without": "Signing in without AIO TV: small words and a small code, in the app’s own look.",
-    "with": "Signing in with AIO TV: a bigger heading and help, and the code at a size you can read from the sofa."
+    "line": "Quick Connect’s code is big enough to read from across the room while you type it on your phone, and Back turns white when you’re on it.",
+    "without": "Signing in with Quick Connect without AIO TV: grey help, a small code, and a purple edge on Back.",
+    "with": "Signing in with Quick Connect with AIO TV: a bigger heading, brighter help, the code at a size you can read from the sofa, and Back in white."
   },
   "pin": {
     "group": "Getting in",
@@ -30,9 +30,9 @@
   "cardmenu": {
     "group": "Finding something",
     "name": "A card’s menu",
-    "line": "Hold OK on a poster and its menu opens in big rows, white on the one you’re on.",
-    "without": "A poster’s menu without AIO TV: small rows in the app’s own look.",
-    "with": "A poster’s menu with AIO TV: big rows, the one in focus in white."
+    "line": "Hold OK on a card and its menu opens in big rows under the title’s name, white on the one you’re on.",
+    "without": "A card’s menu without AIO TV: small rows, a small grey heading, and a purple edge on the row in focus.",
+    "with": "A card’s menu with AIO TV: the title’s name as a heading you can read, big rows, and the row in focus solid white."
   },
   "search": {
     "group": "Finding something",
@@ -51,9 +51,9 @@
   "discover": {
     "group": "Finding something",
     "name": "Discover",
-    "line": "Browsing works like Home: one white frame on the poster you’re on, and words you can read from the sofa.",
-    "without": "Discover without AIO TV: rows of posters in the app’s own look.",
-    "with": "Discover with AIO TV: rows of posters, the one in focus framed in white."
+    "line": "Chosen filters are a quiet grey, and only the one you’re on is white. Each poster’s name reads from the sofa.",
+    "without": "Discover without AIO TV: the chosen filters, Movies and All, painted white, so a thin purple edge on Shows is the only sign of where you are.",
+    "with": "Discover with AIO TV: Movies and All in a quiet grey, Shows in white where the remote is, and bigger names under the posters."
   },
   "rail": {
     "group": "Finding something",

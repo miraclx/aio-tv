@@ -34,11 +34,15 @@
       <!-- screens:start -->
       <div class="tabs" role="tablist" aria-label="Screens" aria-orientation="vertical">
         <span class="group" id="group-getting-in" aria-hidden="true">Getting in</span>
-        <button type="button" role="tab" id="tab-pin" aria-controls="screen-pin" aria-describedby="group-getting-in" aria-selected="true" tabindex="0">PIN</button>
+        <button type="button" role="tab" id="tab-profiles" aria-controls="screen-profiles" aria-describedby="group-getting-in" aria-selected="true" tabindex="0">Who’s watching</button>
+        <button type="button" role="tab" id="tab-signin" aria-controls="screen-signin" aria-describedby="group-getting-in" aria-selected="false" tabindex="-1">Signing in</button>
+        <button type="button" role="tab" id="tab-pin" aria-controls="screen-pin" aria-describedby="group-getting-in" aria-selected="false" tabindex="-1">PIN</button>
         <span class="group" id="group-finding-something" aria-hidden="true">Finding something</span>
         <button type="button" role="tab" id="tab-home" aria-controls="screen-home" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Home</button>
+        <button type="button" role="tab" id="tab-cardmenu" aria-controls="screen-cardmenu" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">A card’s menu</button>
         <button type="button" role="tab" id="tab-search" aria-controls="screen-search" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Search</button>
         <button type="button" role="tab" id="tab-recent" aria-controls="screen-recent" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Recent searches</button>
+        <button type="button" role="tab" id="tab-discover" aria-controls="screen-discover" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Discover</button>
         <button type="button" role="tab" id="tab-rail" aria-controls="screen-rail" aria-describedby="group-finding-something" aria-selected="false" tabindex="-1">Side menu</button>
         <span class="group" id="group-choosing" aria-hidden="true">Choosing</span>
         <button type="button" role="tab" id="tab-title" aria-controls="screen-title" aria-describedby="group-choosing" aria-selected="false" tabindex="-1">A title</button>
@@ -48,10 +52,24 @@
         <button type="button" role="tab" id="tab-player" aria-controls="screen-player" aria-describedby="group-watching" aria-selected="false" tabindex="-1">Player</button>
         <button type="button" role="tab" id="tab-subtitles" aria-controls="screen-subtitles" aria-describedby="group-watching" aria-selected="false" tabindex="-1">Subtitles</button>
       </div>
-      <div class="screen" role="tabpanel" id="screen-pin" aria-labelledby="tab-pin">
+      <div class="screen" role="tabpanel" id="screen-profiles" aria-labelledby="tab-profiles">
+        <div class="frame" style="aspect-ratio: 1600 / 900">
+          <img class="shot shot-without" src="/shots/0-profiles-without.jpg" srcset="/shots/0-profiles-without-960.jpg 960w, /shots/0-profiles-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Who’s watching without AIO TV: the face in focus grows, with a purple edge, and its name looks like the others.">
+          <img class="shot shot-with" src="/shots/0-profiles-with.jpg" srcset="/shots/0-profiles-with-960.jpg 960w, /shots/0-profiles-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" fetchpriority="high" decoding="async" draggable="false" alt="Who’s watching with AIO TV: round faces at their own size, a round white ring on the one in focus, its name in white and the others in grey.">
+        </div>
+        <p class="line">A round white ring and a white name show whose face you’re on, and a padlock marks the ones with a PIN.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-signin" aria-labelledby="tab-signin" hidden>
+        <div class="frame" style="aspect-ratio: 1600 / 900">
+          <img class="shot shot-without" src="/shots/0-signin-without.jpg" srcset="/shots/0-signin-without-960.jpg 960w, /shots/0-signin-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Signing in with Quick Connect without AIO TV: grey help, a small code, and a purple edge on Back.">
+          <img class="shot shot-with" src="/shots/0-signin-with.jpg" srcset="/shots/0-signin-with-960.jpg 960w, /shots/0-signin-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="Signing in with Quick Connect with AIO TV: a bigger heading, brighter help, the code at a size you can read from the sofa, and Back in white.">
+        </div>
+        <p class="line">Quick Connect’s code is big enough to read from across the room while you type it on your phone, and Back turns white when you’re on it.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-pin" aria-labelledby="tab-pin" hidden>
         <div class="frame" style="aspect-ratio: 1600 / 900">
           <img class="shot shot-without" src="/shots/9-pin-without.jpg" srcset="/shots/9-pin-without-960.jpg 960w, /shots/9-pin-without.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="A PIN screen without AIO TV: a small text box with tiny dots.">
-          <img class="shot shot-with" src="/shots/9-pin-with.jpg" srcset="/shots/9-pin-with-960.jpg 960w, /shots/9-pin-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" fetchpriority="high" decoding="async" draggable="false" alt="A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit.">
+          <img class="shot shot-with" src="/shots/9-pin-with.jpg" srcset="/shots/9-pin-with-960.jpg 960w, /shots/9-pin-with.jpg 1600w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1600" height="900" loading="lazy" decoding="async" draggable="false" alt="A PIN screen with AIO TV: big, spaced rings in the middle of the screen, filling one per digit.">
         </div>
         <p class="line">Four rings that fill as you type, and a longer PIN simply adds dots.</p>
       </div>
@@ -61,6 +79,13 @@
           <img class="shot shot-with" src="/shots/1-home-with.jpg" srcset="/shots/1-home-with-960.jpg 960w, /shots/1-home-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="Home with AIO TV: the focused card has a white frame, Play and More info are quiet grey, and the side menu has five icons.">
         </div>
         <p class="line">Whatever the remote is on turns white, and nothing else does, so you find your place from across the room.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-cardmenu" aria-labelledby="tab-cardmenu" hidden>
+        <div class="frame" style="aspect-ratio: 1440 / 810">
+          <img class="shot shot-without" src="/shots/1-cardmenu-without.jpg" srcset="/shots/1-cardmenu-without-960.jpg 960w, /shots/1-cardmenu-without.jpg 1440w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" draggable="false" alt="A card’s menu without AIO TV: small rows, a small grey heading, and a purple edge on the row in focus.">
+          <img class="shot shot-with" src="/shots/1-cardmenu-with.jpg" srcset="/shots/1-cardmenu-with-960.jpg 960w, /shots/1-cardmenu-with.jpg 1440w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" draggable="false" alt="A card’s menu with AIO TV: the title’s name as a heading you can read, big rows, and the row in focus solid white.">
+        </div>
+        <p class="line">Hold OK on a card and its menu opens in big rows under the title’s name, white on the one you’re on.</p>
       </div>
       <div class="screen" role="tabpanel" id="screen-search" aria-labelledby="tab-search" hidden>
         <div class="frame" style="aspect-ratio: 1600 / 900">
@@ -76,10 +101,17 @@
         </div>
         <p class="line">Before you type, your last searches wait in the left column, one press from the field.</p>
       </div>
-      <div class="screen" role="tabpanel" id="screen-rail" aria-labelledby="tab-rail" hidden>
+      <div class="screen" role="tabpanel" id="screen-discover" aria-labelledby="tab-discover" hidden>
         <div class="frame" style="aspect-ratio: 1280 / 720">
-          <img class="shot shot-without" src="/shots/8-rail-without.jpg" srcset="/shots/8-rail-without-960.jpg 960w, /shots/8-rail-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.">
-          <img class="shot shot-with" src="/shots/8-rail-with.jpg" srcset="/shots/8-rail-with-960.jpg 960w, /shots/8-rail-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings.">
+          <img class="shot shot-without" src="/shots/7-discover-without.jpg" srcset="/shots/7-discover-without-960.jpg 960w, /shots/7-discover-without.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="Discover without AIO TV: the chosen filters, Movies and All, painted white, so a thin purple edge on Shows is the only sign of where you are.">
+          <img class="shot shot-with" src="/shots/7-discover-with.jpg" srcset="/shots/7-discover-with-960.jpg 960w, /shots/7-discover-with.jpg 1280w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1280" height="720" loading="lazy" decoding="async" draggable="false" alt="Discover with AIO TV: Movies and All in a quiet grey, Shows in white where the remote is, and bigger names under the posters.">
+        </div>
+        <p class="line">Chosen filters are a quiet grey, and only the one you’re on is white. Each poster’s name reads from the sofa.</p>
+      </div>
+      <div class="screen" role="tabpanel" id="screen-rail" aria-labelledby="tab-rail" hidden>
+        <div class="frame" style="aspect-ratio: 1440 / 810">
+          <img class="shot shot-without" src="/shots/8-rail-without.jpg" srcset="/shots/8-rail-without-960.jpg 960w, /shots/8-rail-without.jpg 1440w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" draggable="false" alt="The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.">
+          <img class="shot shot-with" src="/shots/8-rail-with.jpg" srcset="/shots/8-rail-with-960.jpg 960w, /shots/8-rail-with.jpg 1440w" sizes="(min-width: 1288px) 980px, (min-width: 960px) calc(100vw - 308px), calc(100vw - 32px)" width="1440" height="810" loading="lazy" decoding="async" draggable="false" alt="The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings.">
         </div>
         <p class="line">Seven places in the middle of the screen, so Left from a page lands on one you use.</p>
       </div>
@@ -134,7 +166,7 @@
           <div>
             <p>Settings → Theme → <b>CSS from the community or an address</b>. Paste this and press Add. It follows your account to every TV you sign in on.</p>
             <div class="copy">
-              <code id="address">https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.0/tv.css</code>
+              <code id="address">https://raw.githubusercontent.com/miraclx/aio-tv/v1.0.1/tv.css</code>
               <button type="button" class="button" data-copy="address">Copy</button>
             </div>
           </div>
@@ -174,7 +206,7 @@
       <a href="https://github.com/miraclx/aio-tv/blob/main/CHANGELOG.md">What’s new</a>
       <a href="https://github.com/miraclx/aio-tv">The repo</a>
     </nav>
-    <p>Version 1.0.0 · MIT or Apache-2.0 · <a href="https://durian.blender.org/">Sintel</a> © Blender Foundation, CC BY 3.0</p>
+    <p>Version 1.0.1 · MIT or Apache-2.0 · <a href="https://durian.blender.org/">Sintel</a> © Blender Foundation, CC BY 3.0</p>
   </footer>
 </body>
 </html>

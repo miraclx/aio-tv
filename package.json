@@ -1,6 +1,6 @@
 {
   "name": "aio-tv",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "A TV look for the AIOStreams app.",
   "license": "MIT OR Apache-2.0",
