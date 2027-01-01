@@ -321,7 +321,7 @@ The look aims at names the app gives its parts: a button’s name, a menu’s, a
 rule aimed at it stops working on every TV, and nothing on screen says so.
 
 So once a day this repository on GitHub fetches the newest AIOStreams release and looks for every one of those names in it. On
-release 2.39.4 it found all 222, used by 233 rules. When one goes missing, it opens one issue naming each lost part and what TV
+release 2.39.5 it found all 236, used by 255 rules. When one goes missing, it opens one issue naming each lost part and what TV
 viewers lose with it. Until it’s fixed, any part that still fits keeps working. How the check works:
 [How it’s kept working](README.md#how-its-kept-working).
 
@@ -331,8 +331,19 @@ rings need Chromium 123 (older TVs show the dots alone), and two small touches n
 watching closing up, and the name of a face signing in staying white). The look loads nothing from outside: its one font is
 inside the sheet.
 
+The Mac app draws with Safari’s engine, which has three habits the sheet is written around:
+
+- **While the window is in the background, nothing counts as focused.** Coming back, the engine restyles only what starts to
+  apply; what stops applying keeps its old look. So the side menu is styled folded to begin with, and only its open state
+  has rules of its own, as the app’s own menu does. A rule for the shut menu folded every entry in the background and
+  snapped it open a frame after you came back.
+- **Where a rule has to say “not focused”,** a twin rule for the focused state gives the engine something that starts to
+  apply, so the banner, an episode’s summary and the floating menu come back as they were.
+- **A text field keeps a pixel past its last letter for the cursor.** The PIN field leaves that room inside it, so a fourth
+  digit doesn’t scroll the dots off their rings.
+
 Not yet tried: a real TV’s own keyboard on Search, whose size the design assumed (half the screen). The look was walked on the
-stand-in server and seen on a computer with TV layout on.
+stand-in server, then each release tried first on an Android TV and in the Mac app.
 
 ## On AIOHub
 
