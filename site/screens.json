@@ -67,7 +67,7 @@
     "name": "Side menu",
     "line": "Seven places in the middle of the screen, so Left from a page lands on one you use.",
     "without": "The side menu without AIO TV: a logo at the top and ten places, Home in a grey pill.",
-    "with": "The side menu with AIO TV: You at the top, then Home in white, Discover, Search, Favorites, Calendar and Settings."
+    "with": "The side menu with AIO TV: You at the top, then Home in white, Search right under it, Discover, Favorites, Calendar and Settings."
   },
   "title": {
     "group": "Choosing",

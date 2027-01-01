@@ -1,5 +1,37 @@
 # What’s new
 
+## 1.0.5 (2027-01-01)
+
+What changed on screen, checked against AIOStreams 2.39.5.
+
+### Reading from the sofa
+
+- Words are a touch heavier, so they hold up from across the room.
+- The banner’s words stay readable over a bright picture: the picture darkens a little behind them, and only when it’s
+  there.
+- A 4K TV shows everything at the same size as an HD one.
+- The list of sections in Settings grows with the text, so long names fit on a big screen.
+
+### The side menu
+
+- On a TV with a remote, the menu sits a little further in from the edge, clear of TVs that crop the picture, and the page
+  moves along with it.
+- Search is right under Home.
+- Open, the menu marks the page you’re on by its name in white and bold, so the only pill is the white one that follows
+  the remote. The pill moves at once as you go up and down.
+
+### Home
+
+- With the banner following the selected card, it’s a little shorter, so the bottom row’s year is no longer cut off.
+- Just after you pick a profile, there’s no dark strip beside the menu, and the banner’s words stay put when the title’s
+  logo arrives.
+
+### The Mac app
+
+- Coming back from another app, the menu holds still with its names showing, and the banner, an episode’s summary and
+  the floating menu look as they did.
+- A PIN’s dots stay in their rings from the fourth digit on.
+
 ## 1.0.4 (2027-01-01)
 
 What changed on screen, checked against AIOStreams 2.39.5.

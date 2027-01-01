@@ -66,9 +66,12 @@ thin line that thickens while you’re on it.
 
 ### One sign for chosen
 
-What’s chosen but not where you are is a quiet grey: the page you’re on in the side menu, the season, the subtitle or speed
+What’s chosen but not where you are is a quiet grey: the page you’re on in the folded side menu, the season, the subtitle or speed
 that’s on, “Resume from” or “From the start”, and “Playing” beside the stream you’re watching. Its neighbours are words alone,
 and so are buttons like “All episodes” or “Try again” until you’re on them.
+
+The open side menu is the one exception. There the page you’re on is its name in white and bold, with no pill, because a grey
+pill a few rows from the white one that follows the remote read as a second place you were on.
 
 The round buttons on a title page are the same quiet grey at rest. They’re never read as chosen because of their shape: a chosen
 thing is one grey pill among plain words, and a row of round buttons is grey shapes side by side.
@@ -200,12 +203,13 @@ quiet grey box, so it reads as a field from across the room.
 
 ### The side menu
 
-- You, Home, Discover, Search, Favorites, Calendar and Settings. Activity, Playlists and Watch together are gone on TVs.
+- You, Home, Search, Discover, Favorites, Calendar and Settings (Search above Discover: people search about twice as often). Activity, Playlists and Watch together are gone on TVs.
   Why: Google’s guide for TV apps says five or six places. They’re still in the app everywhere else.
 - No logo at the top: it was a picture, never a stop, and You sits there now. The logo is gone from the screens before signing
   in too (Who’s watching, its PIN, sign-in, Quick Connect, a server that can’t be reached and the server list), so it never pops
   in and out between steps and each screen’s own heading leads.
-- Folded, each place is a clean circle; open, a pill with its name. The page you’re on is grey.
+- Folded, each place is a clean circle; open, a pill with its name. The page you’re on is a grey circle folded, and its name in
+  white and bold when open.
 - On a TV driven by a remote’s arrows, the menu’s icons sit inside the twentieth kept clear at the edge, folded or open, and
   stay put as it opens. The page moves along with it, so the gap to the first poster stays, and pages end a twentieth in on the
   right as well, so a grid sits evenly between the menu and the right edge. The same holds for the floating menu. Why: a TV fed
