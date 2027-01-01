@@ -1,5 +1,16 @@
 # What’s new
 
+## 1.0.4 (2027-01-01)
+
+What changed on screen, checked against AIOStreams 2.39.5.
+
+- The side menu sits where the app puts it, at the screen’s edge, on a TV as on a computer. If a TV cuts off the edge
+  of the picture, its picture size setting (Fit, Just Scan or Screen Fit) shows the whole of every app.
+- The progress bar on a card is the app’s colour one shade lighter, so it reads on a dark picture. It follows the
+  colour you pick in the app’s Theme settings.
+- The › after a row’s title on Home is gone on a TV with a remote, which can’t reach it. Right along the row still
+  brings more.
+
 ## 1.0.3 (2026-12-31)
 
 What changed on screen, checked against AIOStreams 2.39.4.
